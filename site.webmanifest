@@ -1,0 +1,20 @@
+{
+  "name": "MIAM \u2014 POYO-POYO",
+  "short_name": "MIAM",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#9A0D0C",
+  "background_color": "#9A0D0C",
+  "icons": [
+    {
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
