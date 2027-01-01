@@ -51,7 +51,7 @@ window.MIAM_FORMATS = {
   L: { price: '28 ₾', scale: 1.04, img: ASSET_BASE + 'images/poyo-poyo-crispy-chicken-bowl-large.webp', shadow: ASSET_BASE + 'images/poyo-poyo-bowl-shadow-large.webp', kcal: { FR: '≈ 1 460 kcal', EN: '≈ 1 460 kcal', RU: '≈ 1 460 ккал', KA: '≈ 1 460 კკალ' } }
 };
 window.MIAM_COMBOS = {
-  S: { index: 0, price: '23 ₾', nameKey: 'combo_1_name', saveKey: 'combo_save_standard', img: ASSET_BASE + 'images/combo_small_studio.webp?v=3' },
-  M: { index: 1, price: '30 ₾', nameKey: 'combo_2_name', saveKey: 'combo_save_standard', img: ASSET_BASE + 'images/combo_medium_studio.webp?v=3' },
-  L: { index: 2, price: '42 ₾', nameKey: 'combo_3_name', saveKey: 'combo_save_xl', img: ASSET_BASE + 'images/combo_large_studio.webp?v=3' }
+  S: { index: 0, price: '23 ₾', nameKey: 'combo_1_name', saveKey: 'combo_save_standard', img: ASSET_BASE + 'images/miam-poyo-poyo-combo-small-tbilisi.webp?v=3' },
+  M: { index: 1, price: '30 ₾', nameKey: 'combo_2_name', saveKey: 'combo_save_standard', img: ASSET_BASE + 'images/miam-poyo-poyo-combo-medium-tbilisi.webp?v=3' },
+  L: { index: 2, price: '42 ₾', nameKey: 'combo_3_name', saveKey: 'combo_save_xl', img: ASSET_BASE + 'images/miam-poyo-poyo-combo-large-tbilisi.webp?v=3' }
 };
