@@ -613,23 +613,32 @@
       });
     };
 
-    for (let i = 0; i < SEQ_COUNT; i++) {
-      const img = new Image();
-      img.decoding = 'async';
-      img.onload = () => {
-        ready[i] = true;
-        loadedCount++;
-        if (!s.introDone && loadedCount === SEQ_COUNT) setTimeout(maybeStartIntro, 200);
-        if (s.introDone && i === s.frame) update();
-      };
-      img.onerror = () => {
-        hasFrameError = true;
-        loadedCount++;
-        if (!s.introDone && loadedCount === SEQ_COUNT) maybeStartIntro();
-      };
-      img.src = `${assetBase}images/poyo-poyo-seq-${String(i).padStart(2, '0')}.webp`;
-      frames[i] = img;
-    }
+    let seqStarted = false;
+    const loadSeq = () => {
+      if (seqStarted) return;
+      seqStarted = true;
+      for (let i = 0; i < SEQ_COUNT; i++) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          ready[i] = true;
+          loadedCount++;
+          if (!s.introDone && loadedCount === SEQ_COUNT) setTimeout(maybeStartIntro, 200);
+          if (s.introDone && i === s.frame) update();
+        };
+        img.onerror = () => {
+          hasFrameError = true;
+          loadedCount++;
+          if (!s.introDone && loadedCount === SEQ_COUNT) maybeStartIntro();
+        };
+        img.src = `${assetBase}images/poyo-poyo-seq-${String(i).padStart(2, '0')}.webp`;
+        frames[i] = img;
+      }
+    };
+    const scheduleSeq = () => ('requestIdleCallback' in window ? requestIdleCallback(loadSeq, { timeout: 1200 }) : setTimeout(loadSeq, 350));
+    if (document.readyState === 'complete') scheduleSeq();
+    else addEventListener('load', scheduleSeq, { once: true });
+    addEventListener('scroll', loadSeq, { once: true, passive: true });
 
     // Keep initial Hero text & assembled bowl visible at t=0 for instant LCP
     gsap.set(enterEls, { opacity: 1, clearProps: 'transform' });
@@ -691,8 +700,12 @@
         if (arcEl) arcEl.style.setProperty('--arc-deg', `${arcDeg.toFixed(2)}deg`);
         valEl.textContent = String(Math.max(0, Math.min(cfg.weight, Math.round(state.w)))).padStart(3, '0');
       };
-      apply();
-      tl.to(state, { w: cfg.weight, duration: cfg.dur, ease: cfg.ease, onUpdate: apply }, at);
+      tl.fromTo(
+        state,
+        { w: 0 },
+        { w: cfg.weight, duration: cfg.dur, ease: cfg.ease, onStart: () => { state.w = 0; apply(); }, onUpdate: apply },
+        at
+      );
     };
     if (fmtCards.length) {
       mm.add('(min-width: 1024px)', () => {
